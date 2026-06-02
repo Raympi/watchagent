@@ -1,0 +1,33 @@
+---
+description: Poller error handling and logging rules for WatchAgent
+globs:
+  - app/poller.py
+  - app/weather_client.py
+alwaysApply: true
+---
+
+# WatchAgent Poller Error Handling Rules
+
+When editing polling or weather-fetching code:
+
+1. Do not allow one failed city poll to stop the entire polling cycle.
+   - Each city must be handled independently.
+   - If Ottawa fails, Toronto and Vancouver should still be attempted.
+
+2. On weather API failure:
+   - Roll back any partially staged database work.
+   - Add the city name to the failed_cities list.
+   - Log the failure at WARNING level.
+   - Include the city name and exception message in the log.
+
+3. Do not store incomplete weather readings.
+   - A reading must include city, observed_at, temperature_2m, apparent_temperature,
+     precipitation, wind_speed_10m, and weather_code.
+
+4. Deduplication must remain database-backed.
+   - Keep the unique constraint on city + observed_at.
+   - Treat IntegrityError as a duplicate reading.
+   - Roll back and continue instead of raising.
+
+5. Background polling must manage its own database session.
+   - Do not reuse request-scoped FastAPI sessions inside background loops.

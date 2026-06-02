@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment files
+.env
+
+# Database files
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Test databases
+test_api.db
+test_deduplication.db
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Docker
+*.log

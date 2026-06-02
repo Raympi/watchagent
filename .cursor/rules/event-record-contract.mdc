@@ -1,0 +1,44 @@
+---
+description: Event detection and event record contract rules for WatchAgent
+globs:
+  - app/event_detection.py
+  - app/models.py
+  - tests/test_event_detection.py
+alwaysApply: true
+---
+
+# WatchAgent Event Record Contract
+
+When editing event detection logic:
+
+1. Every notable event must answer:
+   - what happened
+   - which city it happened in
+   - when it happened
+   - why the system considered it notable
+
+2. Every event dictionary must include:
+   - city
+   - event_type
+   - severity
+   - observed_at
+   - summary
+   - reason
+   - temperature_2m
+   - apparent_temperature
+   - precipitation
+   - wind_speed_10m
+   - weather_code
+
+3. Event types must be stable machine-readable strings.
+   - Use lowercase snake_case.
+   - Examples: high_wind, heavy_precipitation, rapid_temperature_change.
+
+4. Avoid noisy event definitions.
+   - Do not create events for ordinary weather.
+   - Prefer city-specific thresholds where reasonable.
+   - Explain threshold decisions in the README.
+
+5. Any new event type must have at least one unit test showing:
+   - when it should fire
+   - when it should not fire
