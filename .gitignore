@@ -31,3 +31,6 @@ Thumbs.db
 
 # Docker
 *.log
+.venv/
+bi_export/
+data/
