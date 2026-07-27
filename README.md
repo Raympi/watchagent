@@ -582,3 +582,18 @@ Also make sure:
 * `.env.example` is committed
 * `.env` is not committed
 * GitHub Actions passes on `main`
+
+## Data Insights Dashboard (Power BI)
+
+A Power BI dashboard visualizing the weather data this pipeline collects for Ottawa, Toronto, and Vancouver — the end-to-end story: **pipeline collects the data ? dashboard turns it into insight.**
+
+**File:** dashboard/dashboard.pbix (open in Power BI Desktop) · **Preview:** dashboard/dashboard-preview.png
+
+![Dashboard preview](dashboard/dashboard-preview.png)
+
+**What it shows:** temperature trend over time per city, average wind speed by city, total readings collected, and a city filter.
+
+**Key insights:**
+- Across May–July 2026, all three cities warmed steadily; Toronto and Ottawa ran warmest by mid-July while Vancouver stayed cooler and more stable.
+- Average wind speed was highest in Toronto, making it the windiest of the three.
+- Vancouver's tighter temperature range suggests its monitoring thresholds should sit lower than Ontario's.
